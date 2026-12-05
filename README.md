@@ -76,6 +76,37 @@ python3 scripts/apply_entity_names.py
 python3 -m pip install requests websocket-client
 ```
 
+## 给其他 Agent 使用（Agent Prompt）
+
+仓库提供了一份可直接复制给其他 AI Agent 的提示词：[docs/06-agent-prompt.md](docs/06-agent-prompt.md)。它覆盖：发现狄耐克网关、品牌无关的 DHCP 静态保留、HA 重配置、`device.info`/`zone.info` 名称探测与写回。
+
+使用方式：
+
+1. 打开 [docs/06-agent-prompt.md](docs/06-agent-prompt.md)，复制「可复制提示词」代码块。
+2. 把 `<GATEWAY_IP>`、`<ROUTER_IP>`、`<HA_URL>` 等占位符替换成实际环境；密码、token 用环境变量或密钥管理工具传入，不要贴在聊天里。
+3. 把仓库链接和提示词一起发给 Agent，让它先读 `docs/01`～`docs/05`，再做只读探测。
+4. 建议分两步授权：先只读确认网关/路由器/HA 找对了，再允许改静态 IP、配置条目和实体名称。
+
+推荐发送模板：
+
+```text
+请先阅读 https://github.com/FamerSun/dnake-home-assistant 的 README 和 docs/01～docs/05，
+然后严格按 docs/06-agent-prompt.md 的步骤执行。
+
+我的环境：
+- 网关 LAN IP：<GATEWAY_IP>
+- 路由器：<ROUTER_IP>，品牌/型号：<ROUTER_MODEL>
+- HA：<HA_URL>
+- 凭据已放在环境变量 DNAKE_PASSWORD / ROUTER_PASSWORD / HA_TOKEN 中，不要回显。
+
+要求：
+1. 先做只读探测和变更计划，给我确认后再改静态 IP、HA 配置条目和实体名称。
+2. 不要改 WAN、NAT、防火墙、Wi-Fi、固件，不要重启路由器或恢复出厂。
+3. 输出变更清单、验证结果、回滚步骤；敏感信息打码。
+```
+
+> 提示词里的中兴 E1630 只是示例，其他品牌（TP-Link、华为、H3C、华硕、小米等）按「DHCP 地址保留」通用流程处理；Agent 不应硬编码某个品牌的接口。
+
 ## 文档索引
 
 | 文档 | 内容 |
@@ -85,6 +116,7 @@ python3 -m pip install requests websocket-client
 | [docs/03-static-ip.md](docs/03-static-ip.md) | 中兴 ZXHN E1630 静态地址绑定（UI + 协议细节） |
 | [docs/04-name-mapping.md](docs/04-name-mapping.md) | 房间/灯具/开关映射的完整推导与 CSV 格式 |
 | [docs/05-troubleshooting.md](docs/05-troubleshooting.md) | 常见报错：超时、404、SessionTimeout、僵尸实体、设备删不掉 |
+| [docs/06-agent-prompt.md](docs/06-agent-prompt.md) | 给其他 Agent 的可复制提示词：网关发现、静态 IP、HA 接入、名称写回 |
 
 ## 脚本
 
