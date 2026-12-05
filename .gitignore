@@ -1,0 +1,22 @@
+# 本地/私密产物，不要提交
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+
+# 环境变量与令牌
+.env
+.env.*
+*_tokens.json
+ha_tokens.json
+!ha_tokens.example.json
+
+# 真实导出（含 MAC / 设备标识）
+entity_map.csv
+*.log
+*.bak
+*.orig

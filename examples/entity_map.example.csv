@@ -1,0 +1,7 @@
+area,dev_name,type,dev_no,dev_ch,entity_id,model_id,bound,friendly_name
+客厅,开关1,灯光,5,1,light.deng_guang_5_1,HA-CBIOV2-MG21C,true,客厅开关1
+客厅,客厅筒灯,灯光,59,1,light.deng_guang_59_1,HA-CBIOV2-MG21C,true,客厅筒灯
+餐厅,餐厅筒灯,灯光,59,2,light.deng_guang_59_2,HA-CBIOV2-MG21C,true,餐厅筒灯
+厨房,橱柜灯带,灯光,64,3,light.deng_guang_64_3,HA-CBIOV2-MG21C,true,橱柜灯带
+主卧,主灯,灯光,83,2,light.deng_guang_83_2,HA-CBIOV2-MG21C,true,主卧主灯
+主卧,,新风面板,86,2,fan.xin_feng_mian_ban_86_2,HA-COMBINEDEV-HVACLCD-MG21D,false,
